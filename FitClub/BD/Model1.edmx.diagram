@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="941cca4d149b468fac5f7db2ebaf86cf" Name="Diagram1">
+        <EntityTypeShape EntityType="FitnessClubModel.Memberships" Width="1.5" PointX="5.25" PointY="4.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="FitnessClubModel.Registrations" Width="1.5" PointX="5.25" PointY="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="FitnessClubModel.Roles" Width="1.5" PointX="0.75" PointY="4.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="FitnessClubModel.Schedules" Width="1.5" PointX="8.25" PointY="4.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="FitnessClubModel.sysdiagrams" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="FitnessClubModel.Users" Width="1.5" PointX="3" PointY="3.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="FitnessClubModel.Workouts" Width="1.5" PointX="6" PointY="7.625" IsExpanded="true" />
+        <AssociationConnector Association="FitnessClubModel.FK_Memberships_Client" ManuallyRouted="false" />
+        <AssociationConnector Association="FitnessClubModel.FK_Registrations_Client" ManuallyRouted="false" />
+        <AssociationConnector Association="FitnessClubModel.FK_Registrations_Schedule" ManuallyRouted="false" />
+        <AssociationConnector Association="FitnessClubModel.FK_Users_Roles" ManuallyRouted="false" />
+        <AssociationConnector Association="FitnessClubModel.FK_Schedules_Trainer" ManuallyRouted="false" />
+        <AssociationConnector Association="FitnessClubModel.FK_Schedules_Workouts" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

@@ -1,0 +1,36 @@
+﻿<Window x:Class="FitClub.ClientWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:FitClub"
+        mc:Ignorable="d"
+        Title="Клиент - FitClub" Height="450" Width="700"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Расписание тренировок" FontSize="16" FontWeight="Bold" Margin="5"/>
+        <DataGrid x:Name="dgSchedules" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True"
+                  SelectionMode="Single" Margin="5">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Тренировка" Binding="{Binding Workouts.Title_workout}" Width="*"/>
+                <DataGridTextColumn Header="Тип" Binding="{Binding Workouts.Type_workout}" Width="100"/>
+                <DataGridTextColumn Header="Тренер" Binding="{Binding Users.Full_name}" Width="150"/>
+                <DataGridTextColumn Header="Дата и время" Binding="{Binding Start_time}" Width="150"/>
+                <DataGridTextColumn Header="Макс. участников" Binding="{Binding Max_participants}" Width="100"/>
+                <DataGridTextColumn Header="Записано" Binding="{Binding Registrations.Count}" Width="80"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="5">
+            <Button x:Name="btnRefresh" Content="Обновить" Padding="10,5" Margin="5" Click="btnRefresh_Click"/>
+            <Button x:Name="btnSignUp" Content="Записаться" Padding="10,5" Margin="5" Click="btnSignUp_Click"/>
+            <Button x:Name="btnMyRegistrations" Content="Мои записи" Padding="10,5" Margin="5" Click="btnMyRegistrations_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

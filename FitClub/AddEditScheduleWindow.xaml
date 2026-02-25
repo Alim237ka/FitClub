@@ -1,0 +1,45 @@
+﻿<Window x:Class="FitClub.AddEditScheduleWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:FitClub"
+        mc:Ignorable="d"
+       Title="Расписание" Height="300" Width="400"
+        WindowStartupLocation="CenterOwner">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Label Grid.Row="0" Grid.Column="0" Content="Тренировка:" Margin="5"/>
+        <ComboBox x:Name="cmbWorkout" Grid.Row="0" Grid.Column="1" DisplayMemberPath="Title_workout"
+                  SelectedValuePath="ID_workout" Margin="5"/>
+
+        <Label Grid.Row="1" Grid.Column="0" Content="Дата и время:" Margin="5"/>
+        <DatePicker x:Name="dpDate" Grid.Row="1" Grid.Column="1" Margin="5"/>
+        <TextBox x:Name="txtTime" Grid.Row="2" Grid.Column="1" Text="10:00" Margin="5" ToolTip="Введите время в формате ЧЧ:мм"/>
+
+        <Label Grid.Row="3" Grid.Column="0" Content="Макс. участников:" Margin="5"/>
+        <TextBox x:Name="txtMax" Grid.Row="3" Grid.Column="1" Margin="5"/>
+
+        <CheckBox x:Name="chkCancelled" Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" Content="Тренировка отменена" Margin="5"/>
+
+        <StackPanel Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="5">
+            <Button x:Name="btnSave" Content="Сохранить" Padding="10,5" Margin="5" Click="btnSave_Click"/>
+            <Button x:Name="btnCancel" Content="Отмена" Padding="10,5" Margin="5" Click="btnCancel_Click"/>
+        </StackPanel>
+
+        <TextBlock x:Name="txtMessage" Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="2" Foreground="Red" TextAlignment="Center"/>
+    </Grid>
+</Window>
